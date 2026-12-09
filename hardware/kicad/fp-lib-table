@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "s21-xiao-c6")(type "KiCad")(uri "${KIPRJMOD}/s21-xiao-c6.pretty")(options "")(descr "XIAO ESP32-C6 socket"))
+)

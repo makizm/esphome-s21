@@ -1,0 +1,87 @@
+# Basic Daikin S21 control for Home Assistant on a Seeed Studio XIAO ESP32-C6.
+# Cut-down ESPHome port of ESP32-Faikout: power, mode, set point, fan, swing,
+# room temperature and outdoor temperature. Nothing else.
+#
+# Wiring is through the carrier board in hardware/ (or an original
+# Faikout style FET stage): both lines are inverted by the FETs, hence
+# "inverted: true" on both UART pins.
+
+substitutions:
+  name: daikin-ac
+  friendly_name: Daikin AC
+  tx_pin: GPIO20 # XIAO D9  -> gate of Q2 -> S21 pin 3 (to aircon)
+  rx_pin: GPIO18 # XIAO D10 <- drain of Q1 <- S21 pin 2 (from aircon)
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  variant: esp32c6
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: components
+
+logger:
+  # The C6 logs over its USB port, leaving the hardware UART free for the aircon
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap: {} # fallback hotspot if the WiFi details are wrong
+
+captive_portal:
+
+# XIAO ESP32-C6 antenna switch. GPIO3 low powers the switch, GPIO14 low selects
+# the built-in antenna. A gpio output drives its pin low at boot, before WiFi starts.
+# For an external antenna on the U.FL socket add "inverted: true" to GPIO14.
+output:
+  - platform: gpio
+    id: rf_switch_power
+    pin: GPIO3
+  - platform: gpio
+    id: rf_switch_select
+    pin: GPIO14
+
+uart:
+  id: s21_uart
+  baud_rate: 2400
+  data_bits: 8
+  parity: EVEN
+  stop_bits: 2
+  tx_pin:
+    number: ${tx_pin}
+    inverted: true
+  rx_pin:
+    number: ${rx_pin}
+    inverted: true
+    mode:
+      input: true
+      pullup: true
+
+climate:
+  - platform: daikin_s21
+    name: None # use the device name
+    uart_id: s21_uart
+    update_interval: 2s
+    outdoor_temperature:
+      name: Outdoor temperature
+
+# The XIAO's yellow user LED (GPIO15, active low) shows ESPHome status
+status_led:
+  pin:
+    number: GPIO15
+    inverted: true
