@@ -7,7 +7,7 @@ OUT=${1:-/tmp/s21-carrier}
 mkdir -p "$OUT"
 python3 gen/gen_sch.py
 # The BOM comes from the schematic's fields (src() in gen_sch.py): never edit bom.csv by hand.
-"$KICAD/MacOS/kicad-cli" sch export bom -o ../bom.csv \
+"$KICAD/MacOS/kicad-cli" sch export bom -o output/bom.csv \
   --fields 'Reference,${QUANTITY},Value,Manufacturer,MPN,Mouser,Note,${DNP},${EXCLUDE_FROM_BOARD},Description,Footprint' \
   --labels 'Refs,Qty,Value,Manufacturer,MPN,Mouser,Note,DNP,Not on board,Description,Footprint' \
   --group-by 'MPN,${DNP}' --ref-delimiter ' ' --ref-range-delimiter '' s21-carrier.kicad_sch >/dev/null 2>&1

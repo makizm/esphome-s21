@@ -126,10 +126,10 @@ more than 5V on pin 4.
 
 ## Parts
 
-See [bom.csv](bom.csv). Everything is through hole, SOT-23, SOD-123, SOD-323, 0805 or 1206.
+See [bom.csv](kicad/output/bom.csv). Everything is through hole, SOT-23, SOD-123, SOD-323, 0805 or 1206.
 J1 is right angle (side entry).
 
-`bom.csv` is exported from the schematic by `gen/build.sh` (`kicad-cli sch export bom`).
+`kicad/output/bom.csv` is exported from the schematic by `gen/build.sh` (`kicad-cli sch export bom`).
 Every part carries Manufacturer, MPN, Mouser and Note fields, set with `src()` in
 [gen_sch.py](kicad/gen/gen_sch.py). **Change a part there, never in the CSV.** Parts
 with no footprint of their own are symbols marked not on board: the two socket strips
