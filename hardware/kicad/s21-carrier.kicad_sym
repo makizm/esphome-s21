@@ -2,7 +2,7 @@
 	(version 20251024)
 	(generator "gen_sch.py")
 	(generator_version "10.0")
-	(symbol "XIAO_ESP32C6"
+	(symbol "ESP32C6_Module"
 		(pin_names
 			(offset 1.016)
 		)
@@ -15,11 +15,11 @@
 			(at -12.7 11.43 0)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "XIAO_ESP32C6"
+		(property "Value" "ESP32C6_Module"
 			(at 12.7 11.43 0)
 			(effects (font (size 1.27 1.27)) (justify right))
 		)
-		(property "Footprint" "s21-xiao-c6:XIAO_ESP32C6_Socket"
+		(property "Footprint" "s21-carrier:ESP32C6_Module_Socket"
 			(at 0 -13.97 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -34,7 +34,7 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(symbol "XIAO_ESP32C6_0_1"
+		(symbol "ESP32C6_Module_0_1"
 			(rectangle
 				(start -12.7 10.16)
 				(end 12.7 -10.16)
@@ -42,7 +42,7 @@
 				(fill (type background))
 			)
 		)
-		(symbol "XIAO_ESP32C6_1_1"
+		(symbol "ESP32C6_Module_1_1"
 			(pin bidirectional line
 				(at -15.24 7.62 0)
 				(length 2.54)

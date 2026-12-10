@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate ../s21-xiao-c6.kicad_pcb from the schematic netlist.
+"""Generate ../s21-carrier.kicad_pcb from the schematic netlist.
 
 Run with KiCad's Python after gen_sch.py:
-  kicad-cli sch export netlist -o /tmp/x.net ../s21-xiao-c6.kicad_sch
+  kicad-cli sch export netlist -o /tmp/x.net ../s21-carrier.kicad_sch
   <KiCad python3> gen_pcb.py /tmp/x.net
 """
 import math
@@ -14,7 +14,7 @@ import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.normpath(os.path.join(HERE, ".."))
-NAME = "s21-xiao-c6"
+NAME = "s21-carrier"
 STOCK = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/"
 MM = pcbnew.FromMM
 W, H = 22.0, 51.2           # board size
@@ -26,13 +26,13 @@ def V(x, y):
 
 
 # ------------------------------------------------------------------ XIAO footprint
-def make_xiao_footprint():
+def make_module_footprint():
     """Two 1x7 rows, 15.24mm apart, numbered as Seeed does (1-7 down the left, 8-14 up the right, USB at top)."""
     b = pcbnew.BOARD()
     fp = pcbnew.FOOTPRINT(b)
-    fp.SetFPID(pcbnew.LIB_ID(NAME, "XIAO_ESP32C6_Socket"))
+    fp.SetFPID(pcbnew.LIB_ID(NAME, "ESP32C6_Module_Socket"))
     fp.SetReference("U**")
-    fp.SetValue("XIAO_ESP32C6_Socket")
+    fp.SetValue("ESP32C6_Module_Socket")
     fp.Reference().SetPosition(V(0, -12.3))
     fp.Value().SetPosition(V(0, 12.3))
     fp.Value().SetLayer(pcbnew.F_Fab)
@@ -138,7 +138,7 @@ REFTEXT = {
 
 
 def main(netfile):
-    make_xiao_footprint()
+    make_module_footprint()
     comps, pinnets = read_netlist(netfile)
     board = pcbnew.BOARD()
     ds = board.GetDesignSettings()
@@ -186,6 +186,8 @@ def main(netfile):
         r.SetTextThickness(MM(0.12))
         r.SetTextAngleDegrees(trot)
         r.SetPosition(V(tx, ty))
+        if ref == "U1":  # the module gets a name instead of its designator, see the silkscreen notes below
+            r.SetVisible(False)
 
     def P(ref, num):
         for pad in fps[ref].Pads():
@@ -305,22 +307,23 @@ def main(netfile):
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 
     # --- silkscreen notes
-    def silk(txt, x, y, size=1.0, layer=pcbnew.F_SilkS):
+    def silk(txt, x, y, size=1.0, layer=pcbnew.F_SilkS, angle=0):
         t = pcbnew.PCB_TEXT(board)
         t.SetText(txt)
         t.SetLayer(layer)
         t.SetPosition(V(x, y))
         t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
         t.SetTextThickness(MM(size * 0.15))
+        t.SetTextAngleDegrees(angle)
         if layer == pcbnew.B_SilkS:
             t.SetMirrored(True)
         board.Add(t)
 
-    silk("XIAO C6 S21 carrier", 12, 8, 1.0, pcbnew.B_SilkS)
-    silk("J1: 1=5V 2=from AC", 12, 10.5, 0.8, pcbnew.B_SilkS)
-    silk("3=to AC 4=12V 5=GND", 12, 12.2, 0.8, pcbnew.B_SilkS)
-    silk("5V units: no PS1,", 12, 14.4, 0.8, pcbnew.B_SilkS)
-    silk("link PS1 pads 1-3", 12, 16.0, 0.8, pcbnew.B_SilkS)
+    silk("ESP32-C6", XC, YC, 1.0)  # in place of U1, centred under the module
+    silk("S21 for ESPHome", W / 2, YC, 1.0, pcbnew.B_SilkS)  # centred across the board, between the socket rows
+    # J1 pin functions, under each pin; RX and TX are as seen from the board (RX = data from the aircon)
+    for num, txt in (("1", "5V"), ("2", "RX"), ("3", "TX"), ("4", "12V"), ("5", "GND")):
+        silk(txt, P("J1", num)[0], 47.6, 0.8, pcbnew.B_SilkS, angle=90)
 
     out = os.path.join(PROJ, NAME + ".kicad_pcb")
     pcbnew.SaveBoard(out, board)

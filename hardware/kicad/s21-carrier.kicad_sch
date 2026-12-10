@@ -5,7 +5,7 @@
 	(uuid "fab72b73-b979-5f35-b5ae-3b93af4f7f67")
 	(paper "A4")
 	(title_block
-		(title "XIAO ESP32-C6 S21 carrier")
+		(title "Daikin S21 carrier")
 		(rev "1")
 		(comment 1 "Hand-solderable derivative of ESP32-Faikout (codeberg.org/RevK/ESP32-Faikout)")
 	)
@@ -2452,7 +2452,7 @@
 		)
 		(embedded_fonts no)
 	)
-		(symbol "s21-xiao-c6:XIAO_ESP32C6"
+		(symbol "s21-carrier:ESP32C6_Module"
 		(pin_names
 			(offset 1.016)
 		)
@@ -2465,11 +2465,11 @@
 			(at -12.7 11.43 0)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "XIAO_ESP32C6"
+		(property "Value" "ESP32C6_Module"
 			(at 12.7 11.43 0)
 			(effects (font (size 1.27 1.27)) (justify right))
 		)
-		(property "Footprint" "s21-xiao-c6:XIAO_ESP32C6_Socket"
+		(property "Footprint" "s21-carrier:ESP32C6_Module_Socket"
 			(at 0 -13.97 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -2484,7 +2484,7 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(symbol "XIAO_ESP32C6_0_1"
+		(symbol "ESP32C6_Module_0_1"
 			(rectangle
 				(start -12.7 10.16)
 				(end 12.7 -10.16)
@@ -2492,7 +2492,7 @@
 				(fill (type background))
 			)
 		)
-		(symbol "XIAO_ESP32C6_1_1"
+		(symbol "ESP32C6_Module_1_1"
 			(pin bidirectional line
 				(at -15.24 7.62 0)
 				(length 2.54)
@@ -2718,7 +2718,7 @@
 			(uuid "eef54fc1-c841-51f4-b933-99297c2ac66b")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "J1")
 					(unit 1)
@@ -2895,7 +2895,7 @@
 			(uuid "8c013f56-d7f6-5e92-9d46-3ceb6314cda6")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#PWR01")
 					(unit 1)
@@ -3064,7 +3064,7 @@
 			(uuid "a5225c23-aabc-5459-8f37-d0146487cc9f")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "C3")
 					(unit 1)
@@ -3189,7 +3189,7 @@
 			(uuid "7bbdc883-3ed8-5177-93cc-fa19c1d19a6f")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "C1")
 					(unit 1)
@@ -3315,7 +3315,7 @@
 			(uuid "c77bf844-f0f4-549b-97e2-16d92e67eff3")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "PS1")
 					(unit 1)
@@ -3440,7 +3440,7 @@
 			(uuid "69c168af-30ee-52d0-b1b0-176243596c4b")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "C2")
 					(unit 1)
@@ -3563,7 +3563,7 @@
 			(uuid "4c56fc7e-178a-509e-b7e8-6fc0c0c91ecd")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "D1")
 					(unit 1)
@@ -3666,7 +3666,7 @@
 			(uuid "4d59a858-b1c3-572b-b80d-29b199b3f055")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#PWR02")
 					(unit 1)
@@ -3749,7 +3749,7 @@
 			(uuid "fa2f9a90-1636-582c-9288-314580aa4ded")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#PWR03")
 					(unit 1)
@@ -3832,7 +3832,7 @@
 			(uuid "1cab74d1-3ca1-5cf6-ba07-c98ccd368d26")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#PWR04")
 					(unit 1)
@@ -3909,7 +3909,7 @@
 			(uuid "5b092e0e-f134-5c73-a96d-82b7af34fdeb")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#PWR05")
 					(unit 1)
@@ -4006,7 +4006,7 @@
 			(uuid "59ad55f3-f5b9-5d28-be17-98bbeb8c50b4")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#PWR06")
 					(unit 1)
@@ -4084,7 +4084,7 @@
 			(uuid "d1786908-c092-5169-99ac-2ceadcc838dc")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#FLG07")
 					(unit 1)
@@ -4168,7 +4168,7 @@
 			(uuid "2f58c003-22ae-5d9c-90b0-d95945bd926c")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#FLG08")
 					(unit 1)
@@ -4262,7 +4262,7 @@
 			(uuid "1b98fde0-e5ea-55cd-a469-f2bcfaab4964")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#FLG09")
 					(unit 1)
@@ -4412,7 +4412,7 @@
 			(uuid "671c81d6-9e1f-5aa5-bb76-01279bbe7c6a")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "Q1")
 					(unit 1)
@@ -4547,7 +4547,7 @@
 			(uuid "57ac7baf-d43d-59ef-a782-a3c653aa5ee7")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "D3")
 					(unit 1)
@@ -4630,7 +4630,7 @@
 			(uuid "eeee0cd5-915b-589b-8be5-893f75fa77a9")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#PWR10")
 					(unit 1)
@@ -4755,7 +4755,7 @@
 			(uuid "ccaf4c88-5ec5-5271-96e4-cb26a6e26b71")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "D4")
 					(unit 1)
@@ -4875,7 +4875,7 @@
 			(uuid "1bff1302-952e-5749-ba40-ee0abd451f74")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "R2")
 					(unit 1)
@@ -4952,7 +4952,7 @@
 			(uuid "1552ccf1-576d-5270-8f7c-3553bd62c060")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#PWR11")
 					(unit 1)
@@ -5029,7 +5029,7 @@
 			(uuid "4e59c930-7920-5187-8c12-e315a404631c")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#PWR12")
 					(unit 1)
@@ -5143,7 +5143,7 @@
 			(uuid "4b149544-0b5a-57af-b7b6-62dad1965b05")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "R3")
 					(unit 1)
@@ -5220,7 +5220,7 @@
 			(uuid "c1d224c5-6548-57aa-b22c-437a13ac2fe7")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#PWR13")
 					(unit 1)
@@ -5417,7 +5417,7 @@
 			(uuid "759cd53c-3b58-53ae-a9b1-6607b60e5f88")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "Q2")
 					(unit 1)
@@ -5552,7 +5552,7 @@
 			(uuid "85f5b92a-d7bd-5e53-8319-6f1c45d22ac2")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "R4")
 					(unit 1)
@@ -5635,7 +5635,7 @@
 			(uuid "46664a18-b40b-55d5-bb48-3bc9af7160e2")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#PWR14")
 					(unit 1)
@@ -5712,7 +5712,7 @@
 			(uuid "3a22bc3c-0156-5131-b4d5-e433b84517b0")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#PWR15")
 					(unit 1)
@@ -5856,7 +5856,7 @@
 			(uuid "98ca0c73-cedf-5861-82ca-5c0f2caf72de")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "R1")
 					(unit 1)
@@ -6007,7 +6007,7 @@
 			(uuid "918fec2d-b878-5524-ab31-fd24e69e77e8")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "D2")
 					(unit 1)
@@ -6090,7 +6090,7 @@
 			(uuid "8f401e89-29f4-5388-b486-ea06aa4f1fcd")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#PWR16")
 					(unit 1)
@@ -6122,7 +6122,7 @@
 		(uuid "cfb4bfdd-b01b-507a-9dc1-d04f4bd433dd")
 	)
 	(symbol
-		(lib_id "s21-xiao-c6:XIAO_ESP32C6")
+		(lib_id "s21-carrier:ESP32C6_Module")
 		(at 228.6 96.52 0)
 		(unit 1)
 		(body_style 1)
@@ -6152,7 +6152,7 @@
 				)
 			)
 		)
-		(property "Footprint" "s21-xiao-c6:XIAO_ESP32C6_Socket"
+		(property "Footprint" "s21-carrier:ESP32C6_Module_Socket"
 			(at 228.6 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6261,7 +6261,7 @@
 			(uuid "856a9c44-62a9-5f15-a980-21c4e510704e")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "U1")
 					(unit 1)
@@ -6434,7 +6434,7 @@
 			(uuid "c1ef0d0f-21d6-5407-893a-ca6273abb24f")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#PWR17")
 					(unit 1)
@@ -6531,7 +6531,7 @@
 			(uuid "2592fbbf-32eb-5116-af65-be281c6f8f4f")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#PWR18")
 					(unit 1)
@@ -6628,7 +6628,7 @@
 			(uuid "61a3710d-3d23-5dbd-a55a-bfc4f254ebd4")
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "#PWR19")
 					(unit 1)
@@ -6770,7 +6770,7 @@
 			)
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "H1")
 					(unit 1)
@@ -6889,7 +6889,7 @@
 			)
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "H2")
 					(unit 1)
@@ -7008,7 +7008,7 @@
 			)
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "P1")
 					(unit 1)
@@ -7127,7 +7127,7 @@
 			)
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "P2")
 					(unit 1)
@@ -7247,7 +7247,7 @@
 			)
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "CT1")
 					(unit 1)
@@ -7367,7 +7367,7 @@
 			)
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "CT2")
 					(unit 1)
@@ -7487,7 +7487,7 @@
 			)
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "CT3")
 					(unit 1)
@@ -7607,7 +7607,7 @@
 			)
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "CT4")
 					(unit 1)
@@ -7727,7 +7727,7 @@
 			)
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "CT5")
 					(unit 1)
@@ -7847,7 +7847,7 @@
 			)
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "CT6")
 					(unit 1)
@@ -7967,7 +7967,7 @@
 			)
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "CT7")
 					(unit 1)
@@ -8087,7 +8087,7 @@
 			)
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "CT8")
 					(unit 1)
@@ -8207,7 +8207,7 @@
 			)
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "CT9")
 					(unit 1)
@@ -8327,7 +8327,7 @@
 			)
 		)
 		(instances
-			(project "s21-xiao-c6"
+			(project "s21-carrier"
 				(path "/fab72b73-b979-5f35-b5ae-3b93af4f7f67"
 					(reference "CT10")
 					(unit 1)

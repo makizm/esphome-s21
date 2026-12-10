@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate ../s21-xiao-c6.kicad_sch. Run: python3 gen_sch.py"""
+"""Generate ../s21-carrier.kicad_sch. Run: python3 gen_sch.py"""
 import math
 import os
 import uuid
@@ -7,8 +7,8 @@ import uuid
 import symlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "s21-xiao-c6.kicad_sch")
-PROJECT = "s21-xiao-c6"
+OUT = os.path.join(HERE, "..", "s21-carrier.kicad_sch")
+PROJECT = "s21-carrier"
 NS = uuid.UUID("6f1b6a54-2b55-4c6e-9d3e-0a5c5d0f0c61")
 ROOT = str(uuid.uuid5(NS, "root"))
 
@@ -17,7 +17,7 @@ def uid(key):
     return str(uuid.uuid5(NS, key))
 
 
-XIAO_SYMBOL = """(symbol "XIAO_ESP32C6"
+MODULE_SYMBOL = """(symbol "ESP32C6_Module"
 		(pin_names
 			(offset 1.016)
 		)
@@ -30,11 +30,11 @@ XIAO_SYMBOL = """(symbol "XIAO_ESP32C6"
 			(at -12.7 11.43 0)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "XIAO_ESP32C6"
+		(property "Value" "ESP32C6_Module"
 			(at 12.7 11.43 0)
 			(effects (font (size 1.27 1.27)) (justify right))
 		)
-		(property "Footprint" "s21-xiao-c6:XIAO_ESP32C6_Socket"
+		(property "Footprint" "s21-carrier:ESP32C6_Module_Socket"
 			(at 0 -13.97 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -49,7 +49,7 @@ XIAO_SYMBOL = """(symbol "XIAO_ESP32C6"
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(symbol "XIAO_ESP32C6_0_1"
+		(symbol "ESP32C6_Module_0_1"
 			(rectangle
 				(start -12.7 10.16)
 				(end 12.7 -10.16)
@@ -57,13 +57,13 @@ XIAO_SYMBOL = """(symbol "XIAO_ESP32C6"
 				(fill (type background))
 			)
 		)
-		(symbol "XIAO_ESP32C6_1_1"
+		(symbol "ESP32C6_Module_1_1"
 %s
 		)
 		(embedded_fonts no)
 	)"""
 
-XIAO_PINS = [  # number, name, type, side
+MODULE_PINS = [  # number, name, type, side
     ("1", "D0/GPIO0", "bidirectional", "L"), ("2", "D1/GPIO1", "bidirectional", "L"),
     ("3", "D2/GPIO2", "bidirectional", "L"), ("4", "D3/GPIO21", "bidirectional", "L"),
     ("5", "D4/GPIO22", "bidirectional", "L"), ("6", "D5/GPIO23", "bidirectional", "L"),
@@ -74,10 +74,10 @@ XIAO_PINS = [  # number, name, type, side
 ]
 
 
-def xiao_symbol():
+def module_symbol():
     rows = {"L": 0, "R": 0}
     out = []
-    for num, name, typ, side in XIAO_PINS:
+    for num, name, typ, side in MODULE_PINS:
         y = 7.62 - 2.54 * rows[side]
         rows[side] += 1
         x, ang = (-15.24, 0) if side == "L" else (15.24, 180)
@@ -86,7 +86,7 @@ def xiao_symbol():
             f'\t\t\t\t(name "{name}" (effects (font (size 1.27 1.27))))\n'
             f'\t\t\t\t(number "{num}" (effects (font (size 1.27 1.27))))\n\t\t\t)'
         )
-    return XIAO_SYMBOL % "\n".join(out)
+    return MODULE_SYMBOL % "\n".join(out)
 
 
 LIBSYMS = {}  # lib_id -> embedded text
@@ -97,8 +97,8 @@ def use(lib, name):
     lid = f"{lib}:{name}"
     if lid not in LIBSYMS:
         if lib == PROJECT:
-            raw = xiao_symbol()
-            LIBSYMS[lid] = raw.replace('(symbol "XIAO_ESP32C6"', f'(symbol "{lid}"', 1)
+            raw = module_symbol()
+            LIBSYMS[lid] = raw.replace('(symbol "ESP32C6_Module"', f'(symbol "{lid}"', 1)
         else:
             raw = symlib.raw_symbol(lib, name)
             LIBSYMS[lid] = symlib.embedded(lib, name)
@@ -236,7 +236,7 @@ F_TVS = src("Nexperia", "PESD5V0S1BAF", "771-PESD5V0S1BAF",
 F_FET = src("onsemi", "BSS138LT1G", "863-BSS138LT1G", "Replaces the dual BSS138PS (SOT-363) of the Faikout")
 F_REG = src("RECOM Power", "R-78E5.0-0.5", "919-R-78E5.0-0.5", "7-28V in")
 F_J1 = src("JST", "S5B-EH(LF)(SN)", "306-S5B-EHLFSN", "Same part as Faikout J1 (LCSC C265103)")
-F_XIAO = src("Seeed Studio", "113991254", "", "Already owned. Mouser 713-113991254 if you need one")
+F_MODULE = src("Seeed Studio", "113991254", "", "Already owned. Mouser 713-113991254 if you need one")
 # Not on the board: the socket strips share U1's footprint, the rest makes the lead to the aircon
 F_SOCKET = src("Samtec", "SSW-107-01-T-S", "200-SSW10701TS",
                "The XIAO plugs into these. Omit if soldering the XIAO to the board")
@@ -350,9 +350,9 @@ text("R4 holds Q2 off while the ESP32 boots", (101.6, 165.1))
 
 # ---------------------------------------------------------------- XIAO
 text("Seeed Studio XIAO ESP32-C6", (205.74, 78.74), 2, True)
-sym(PROJECT, "XIAO_ESP32C6", "U1", "XIAO ESP32-C6", 228.6, 96.52,
-    footprint=f"{PROJECT}:XIAO_ESP32C6_Socket",
-    fields=F_XIAO, desc="Seeed Studio XIAO ESP32-C6 module, plugs into H1 and H2",
+sym(PROJECT, "ESP32C6_Module", "U1", "XIAO ESP32-C6", 228.6, 96.52,
+    footprint=f"{PROJECT}:ESP32C6_Module_Socket",
+    fields=F_MODULE, desc="Seeed Studio XIAO ESP32-C6 module, plugs into H1 and H2",
     ref_at=(-12.7, -11.43), val_at=(12.7, -11.43), justify=None)
 for num in range(1, 10):
     nc(pin_xy("U1", num))
@@ -396,7 +396,7 @@ head = f"""(kicad_sch
 	(uuid "{ROOT}")
 	(paper "A4")
 	(title_block
-		(title "XIAO ESP32-C6 S21 carrier")
+		(title "Daikin S21 carrier")
 		(rev "1")
 		(comment 1 "Hand-solderable derivative of ESP32-Faikout (codeberg.org/RevK/ESP32-Faikout)")
 	)
@@ -408,6 +408,6 @@ open(OUT, "w").write(body)
 
 # Project library holding the XIAO symbol, so it is not an orphan in the schematic
 lib = ('(kicad_symbol_lib\n\t(version 20251024)\n\t(generator "gen_sch.py")\n\t(generator_version "10.0")\n\t'
-       + xiao_symbol() + "\n)\n")
+       + module_symbol() + "\n)\n")
 open(os.path.join(HERE, "..", PROJECT + ".kicad_sym"), "w").write(lib)
 print("wrote", os.path.normpath(OUT))

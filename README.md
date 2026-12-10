@@ -1,4 +1,4 @@
-# ESPHome Daikin S21 climate (XIAO ESP32-C6)
+# ESPHome Daikin S21 climate
 
 Basic control of a Daikin air conditioner from Home Assistant through the unit's S21 port:
 an ESPHome climate component and a hand-solderable carrier board for a Seeed Studio XIAO
@@ -26,7 +26,7 @@ protocols, protocol auto-detection, MQTT and the web UI.
 
 | Path | What |
 |---|---|
-| [s21-xiao-c6.yaml](s21-xiao-c6.yaml) | Device config for the XIAO ESP32-C6 |
+| [esphome.yaml](esphome.yaml) | Device config for the XIAO ESP32-C6 |
 | [components/daikin_s21](components/daikin_s21) | The `daikin_s21` climate component |
 | [hardware](hardware/README.md) | Carrier board: KiCad schematic and PCB, Mouser parts list |
 
@@ -39,7 +39,14 @@ cp secrets.yaml.example secrets.yaml
 Edit `secrets.yaml`, then with the XIAO on USB:
 
 ```bash
-esphome run s21-xiao-c6.yaml
+esphome run esphome.yaml
+```
+
+The component is fetched from this repo on GitHub (`main`). To build against a local
+checkout while changing the component:
+
+```bash
+esphome -s external_components_source components run esphome.yaml
 ```
 
 Home Assistant then discovers the device through the ESPHome integration.
